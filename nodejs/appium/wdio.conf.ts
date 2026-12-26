@@ -11,7 +11,7 @@ import { TestRelicReporter } from '@testrelic/appium-analytics';
 import { applyTestRelicStagingEnv } from '../scripts/apply-testrelic-staging-env.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 applyTestRelicStagingEnv();
 const apkPath = path.join(__dirname, '..', 'mobile-apps', 'swaglabs.apk');
 const REPORT_DIR = path.join(__dirname, 'test-results');

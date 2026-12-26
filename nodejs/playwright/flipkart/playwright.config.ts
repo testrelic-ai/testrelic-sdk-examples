@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { defineConfig } from '@playwright/test';
 
-import { applyTestRelicStagingEnv } from '../../scripts/apply-testrelic-staging-env.mjs';
+import { applyTestRelicStagingEnv } from '../../../scripts/apply-testrelic-staging-env.mjs';
 
 dotenv.config({
-  path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env'),
+  path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../.env'),
 });
 applyTestRelicStagingEnv();
 

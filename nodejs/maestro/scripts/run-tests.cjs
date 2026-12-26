@@ -2,7 +2,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 require('dotenv').config({
-  path: path.resolve(__dirname, '..', '..', '.env'),
+  path: path.resolve(__dirname, '..', '..', '..', '.env'),
 });
 
 const DEFAULT_TESTRELIC_STAGE_CLOUD_ENDPOINT =
