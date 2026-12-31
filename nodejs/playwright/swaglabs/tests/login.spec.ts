@@ -27,8 +27,10 @@ test.describe('Swag Labs login (SaaS auth flow)', { tag: ['@e2e'] }, () => {
     await page.getByRole('button', { name: 'Login' }).click();
 
     // The error banner appears and we stay on the login page.
+    // Live site text (verified against https://www.saucedemo.com):
+    // "Epic sadface: Sorry, this user has been locked out."
     await expect(page.locator('[data-test="error"]')).toBeVisible();
-    await expect(page.locator('[data-test="error"]')).toContainText('Sorry, your user is locked out');
+    await expect(page.locator('[data-test="error"]')).toContainText('Sorry, this user has been locked out');
     await expect(page).toHaveURL(/login/);
   });
 });
