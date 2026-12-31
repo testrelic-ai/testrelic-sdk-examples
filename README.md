@@ -18,7 +18,7 @@ python/     Python demos (testrelic-* PyPI packages)
 
 | Area | Stack | What it demonstrates |
 |------|--------|----------------------|
-| [playwright](./nodejs/playwright) | Playwright + [`@testrelic/playwright-analytics`](https://www.npmjs.com/package/@testrelic/playwright-analytics) | Web E2E and API tests (incl. multi-page Amazon crawl), analytics reports |
+| [playwright](./nodejs/playwright) | Playwright + [`@testrelic/playwright-analytics`](https://www.npmjs.com/package/@testrelic/playwright-analytics) | Web E2E and API tests (incl. multi-page Amazon crawl and the Swag Labs SaaS-login demo), analytics reports |
 | [appium](./nodejs/appium) | WebdriverIO + Appium 2 + [`@testrelic/appium-analytics`](https://www.npmjs.com/package/@testrelic/appium-analytics) | Android UI tests on the **real Wikipedia app** from a shared APK, local + optional cloud reports |
 | [maestro](./nodejs/maestro) | Maestro + [`@testrelic/maestro-analytics`](https://www.npmjs.com/package/@testrelic/maestro-analytics) | Mobile flows on the same Wikipedia app |
 
