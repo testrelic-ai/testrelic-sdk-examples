@@ -6,7 +6,7 @@ ifneq ($(NVM_BIN),)
 export PATH := $(NVM_BIN):$(PATH)
 endif
 
-.PHONY: example-api-testing example-unified-testing \
+.PHONY: example-api-testing example-advanced-testing example-unified-testing \
        example-wikipedia example-flipkart example-google example-amazon \
        example-appium example-maestro example-mobile-apps-download \
        examples examples-api examples-e2e examples-mobile help
@@ -14,47 +14,50 @@ endif
 ##@ API Examples
 
 example-api-testing: ## Run API testing example (no browser needed)
-	cd playwright/api-testing && npm install && npx playwright test
+	cd nodejs/playwright/api-testing && npm install && npx playwright test
+
+example-advanced-testing: ## Run advanced test-patterns example (no browser needed)
+	cd nodejs/playwright/advanced-testing && npm install && npx playwright test
 
 ##@ E2E Examples
 
 example-wikipedia: ## Run Wikipedia example
-	cd playwright/wikipedia && npm install && npx playwright install chromium && npx playwright test
+	cd nodejs/playwright/wikipedia && npm install && npx playwright install chromium && npx playwright test
 
 example-flipkart: ## Run Flipkart example
-	cd playwright/flipkart && npm install && npx playwright install chromium && npx playwright test
+	cd nodejs/playwright/flipkart && npm install && npx playwright install chromium && npx playwright test
 
 example-google: ## Run Google example
-	cd playwright/google && npm install && npx playwright install chromium && npx playwright test
+	cd nodejs/playwright/google && npm install && npx playwright install chromium && npx playwright test
 
 example-amazon: ## Run Amazon multi-page crawl example
-	cd playwright/amazon && npm install && npx playwright install chromium && npx playwright test
+	cd nodejs/playwright/amazon && npm install && npx playwright install chromium && npx playwright test
 
 ##@ Unified Examples
 
 example-unified-testing: ## Run unified (E2E + API) testing example
-	cd playwright/unified-testing && npm install && npx playwright install chromium && npx playwright test
+	cd nodejs/playwright/unified-testing && npm install && npx playwright install chromium && npx playwright test
 
-##@ Mobile Examples (require ../mobile-apps/wikipedia.apk + Android device/emulator)
+##@ Mobile Examples (require nodejs/mobile-apps/wikipedia.apk + Android device/emulator)
 
 example-mobile-apps-download: ## Download Wikipedia APK into mobile-apps/ (F-Droid production)
-	cd mobile-apps && node download-wikipedia-apk.mjs
+	cd nodejs/mobile-apps && node download-wikipedia-apk.mjs
 
 example-appium: ## Run Appium + WebdriverIO Wikipedia smoke (APK required)
-	cd appium && npm install && npx appium driver install uiautomator2 2>/dev/null || true && npm test
+	cd nodejs/appium && npm install && npx appium driver install uiautomator2 2>/dev/null || true && npm test
 
 example-maestro: ## Run Maestro flows with TestRelic wrapper (APK installed on device)
-	cd maestro && npm install && npm test
+	cd nodejs/maestro && npm install && npm test
 
 ##@ Run All
 
-examples-api: example-api-testing ## Run all API examples
+examples-api: example-api-testing example-advanced-testing ## Run all API examples
 
 examples-e2e: example-wikipedia example-flipkart example-google example-amazon ## Run all Playwright E2E examples
 
 examples-mobile: example-appium example-maestro ## Run mobile examples (device + APK required)
 
-examples: example-api-testing example-unified-testing example-wikipedia example-flipkart example-google example-amazon ## Run all Playwright examples
+examples: example-api-testing example-advanced-testing example-unified-testing example-wikipedia example-flipkart example-google example-amazon ## Run all Playwright examples
 
 ##@ Help
 

@@ -12,6 +12,7 @@ Standalone projects using [`@testrelic/playwright-analytics`](https://www.npmjs.
 | [flipkart](./flipkart) | E2E | flipkart.com | Homepage, search, product pages, categories |
 | [google](./google) | E2E | google.com | Homepage, search, results navigation |
 | [amazon](./amazon) | E2E | amazon.com | Single-test multi-page crawl (timeline navigations) |
+| [advanced-testing](./advanced-testing) | API only | JSONPlaceholder API | test.each parameterization, JSON test data, custom fixtures, soft assertions, lifecycle |
 
 ## Quick start
 
@@ -43,7 +44,7 @@ Each example uses **`@testrelic/playwright-analytics` ^2.7.0** with a `cloud` bl
 
 1. Create or copy an API key from the TestRelic dashboard (**Settings → API Keys**).
 2. Set **`TESTRELIC_API_KEY`** for production, or for staging set **`TESTRELIC_STAGE_API_KEY`** (shell, CI, or repo-root `.env`). Optionally set **`TESTRELIC_STAGE_CLOUD_ENDPOINT`** to override the default staging API **`https://stage.testrelic.ai/api/v1`**.
-3. Each project has a committed [`.testrelic/testrelic-config.json`](./api-testing/.testrelic/testrelic-config.json) template with `"apiKey": "$TESTRELIC_API_KEY"` and a distinct `testrelic-repo.name` per example so runs show up separately in the cloud UI.
+3. Each project has a committed [`.testrelic/testrelic-config.json`](./api-testing/.testrelic/testrelic-config.json) template whose `apiKey` field references the `TESTRELIC_API_KEY` environment variable, and a distinct `testrelic-repo.name` per example so runs show up separately in the cloud UI.
 
 Optional tuning: adjust `cloud.upload`, `cloud.uploadArtifacts`, `cloud.artifactMaxSizeMb`, or `cloud.timeout` in `playwright.config.ts` (see the [package README](https://www.npmjs.com/package/@testrelic/playwright-analytics)). Advanced: `npx testrelic merge …` and `npx testrelic serve …` are documented on npm for sharded runs and large local reports.
 

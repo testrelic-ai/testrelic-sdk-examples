@@ -1,0 +1,5 @@
+[
+  { "query": "userId=1", "expectedCount": 10 },
+  { "query": "userId=3", "expectedCount": 10 },
+  { "query": "userId=99999", "expectedCount": 0 }
+]
