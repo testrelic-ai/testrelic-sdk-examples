@@ -37,10 +37,11 @@ test.describe('Configuration Options — TestRelic API Config', { tag: ['@api'] 
   test('default redaction of sensitive headers — Authorization and X-Api-Key', async ({ request }) => {
     // The default config redacts: authorization, cookie, set-cookie, x-api-key
     // In the TestRelic report, these header values will appear as [REDACTED]
+    // The values below are obviously fake placeholders: only the header names matter.
     const response = await request.get(`${BASE_URL}/posts/1`, {
       headers: {
-        'Authorization': 'Bearer my-secret-token-12345',
-        'X-Api-Key': 'sk_live_abc123def456',
+        'Authorization': 'Bearer demo-bearer-placeholder',
+        'X-Api-Key': 'demo-x-api-key-placeholder',
       },
     });
     expect(response.status()).toBe(200);
@@ -52,14 +53,15 @@ test.describe('Configuration Options — TestRelic API Config', { tag: ['@api'] 
   test('default redaction of sensitive body fields — password and token', async ({ request }) => {
     // The default config redacts body fields: password, secret, token, apiKey, api_key
     // In the TestRelic report, these field values will appear as [REDACTED]
+    // The values below are obviously fake placeholders: only the field names matter.
     const response = await request.post(`${BASE_URL}/posts`, {
       data: {
         title: 'Config Demo Post',
         body: 'Demonstrating body field redaction',
         userId: 1,
-        password: 'super-secret-password-123',
-        token: 'refresh_token_xyz789',
-        apiKey: 'ak_prod_secret_key',
+        password: 'demo-password-for-example',
+        token: 'demo-token-for-example',
+        apiKey: 'demo-api-key-for-example',
       },
     });
     expect(response.status()).toBe(201);
