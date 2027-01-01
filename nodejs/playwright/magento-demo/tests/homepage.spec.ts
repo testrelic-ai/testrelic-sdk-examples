@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@testrelic/playwright-analytics/fixture';
 
 const BASE_URL = 'https://demo.mage-os.org';
 
