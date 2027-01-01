@@ -30,7 +30,7 @@ export default defineConfig({
       includeNetworkStats: true,
       metadata: { example: 'advanced-testing' },
       cloud: {
-        apiKey: proc••••_KEY,
+        apiKey: process.env.TESTRELIC_API_KEY,
         upload: 'both',
         uploadArtifacts: true,
         artifactMaxSizeMb: 10,

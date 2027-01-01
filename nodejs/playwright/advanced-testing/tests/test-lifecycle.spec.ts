@@ -34,8 +34,7 @@ test.describe('Test Lifecycle Control', { tag: ['@api', '@lifecycle'] }, () => {
     expect(response.status()).toBe(200);
   });
 
-  test
-    .fixme('known issue — demo of a test parked for a known defect')('fixme tests do not run, so their failure cannot fail the suite', async ({ request }) => {
+  test.fixme('fixme tests do not run, so their failure cannot fail the suite (known issue — demo of a test parked for a known defect)', async ({ request }) => {
       // Intentionally wrong: fixme means "known to be broken, don't run it".
       const response = await request.get(`${BASE_URL}/posts/1`);
       expect(response.status()).toBe(404);
