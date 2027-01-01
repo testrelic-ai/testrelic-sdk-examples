@@ -1,5 +1,6 @@
 node_modules/
 test-results/
+.auth/
 package-lock.json
 .DS_Store
 
