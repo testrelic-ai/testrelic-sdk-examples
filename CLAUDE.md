@@ -59,3 +59,7 @@ Tests import fixtures from `@testrelic/playwright-analytics/fixture` (Playwright
 ## TestRelic MCP (Cursor)
 
 `.cursor/mcp.json` registers `@testrelic/mcp@3.0.0` with `--caps core,coverage,creation,healing,impact`. Only `tr_*` tools in those capability groups are available; tools in `triage`, `signals`, or `devtools` require extending `--caps` (or `TESTRELIC_MCP_CAPS`) and restarting the MCP host. Auth flows through `TESTRELIC_MCP_TOKEN` or `npx -y @testrelic/mcp@3.0.0 login` — don't print `.env` contents. See `.cursor/skills/testrelic-mcp/SKILL.md` for the tool catalog and typical flows.
+
+## Supply-chain guard
+
+`.github/workflows/supply-chain-guard.yml` runs `testrelic-ai/supply-chain-guard`, pinned to a commit SHA, on every pull request and push. It looks for injected code, unsafe lockfiles and workflows, and forged or forced commits. Fix a finding, or add one reviewed line with a concrete reason to `.supply-chain-guard.allow`. To run it before pushing, `git add` your changes and follow "Run it locally" in that repository's README.
