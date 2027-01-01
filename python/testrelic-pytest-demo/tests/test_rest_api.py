@@ -96,3 +96,30 @@ def test_explicit_rest_capture(testrelic_rest) -> None:
         response_body='{"id": 9001, "status": "DELIVERED", "total": 89.99}',
     )
     r.assert_status(200, url="/api/orders/9001")
+
+
+@pytest.mark.api
+def test_read_placed_order(client: httpx.Client) -> None:
+    """Place an order via checkout, read it back with GET /api/orders/{id}, and
+    confirm an unknown id 404s with 'Order not found'."""
+    placed = client.post(
+        "/api/checkout",
+        json={"userId": "u-1001", "items": [{"productId": 1, "qty": 1}]},
+    )
+    assert placed.status_code == 201
+    order = placed.json()
+
+    fetched = client.get(f"/api/orders/{order['id']}")
+    assert fetched.status_code == 200
+    got = fetched.json()
+    assert got["id"] == order["id"]
+    assert got["userId"] == order["userId"]
+    assert got["total"] == order["total"]
+    assert got["status"] == order["status"]
+    assert got["items"] == order["items"]
+
+    # The route param is int-typed, so an unknown id must be numeric to reach
+    # the 404 (a non-numeric id is a FastAPI 422 validation error instead).
+    missing = client.get("/api/orders/424242")
+    assert missing.status_code == 404
+    assert missing.json()["detail"] == "Order not found"
