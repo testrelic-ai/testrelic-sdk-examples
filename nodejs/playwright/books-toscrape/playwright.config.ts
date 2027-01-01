@@ -32,7 +32,7 @@ export default defineConfig({
       includeStackTrace: true,
       includeCodeSnippets: true,
       includeNetworkStats: true,
-      metadata: { example: 'testable' },
+      metadata: { example: 'books-toscrape' },
       cloud: {
         apiKey: proc••••_KEY,
         upload: 'both',
