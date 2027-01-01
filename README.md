@@ -79,7 +79,11 @@ test('homepage loads', { tag: ['@e2e'] }, async ({ page }) => {
 
 ### API only
 
-Uses the `request` fixture — no browser. See [playwright/api-testing](./playwright/api-testing).
+Uses the `request` fixture — no browser. See [playwright/api-testing](./nodejs/playwright/api-testing).
+
+### Advanced patterns (API)
+
+Uses `test.each` parameterization, external JSON test data, custom fixtures with setup/teardown, soft assertions and polling, and test lifecycle control. See [playwright/advanced-testing](./nodejs/playwright/advanced-testing).
 
 ### Unified (browser + API)
 
